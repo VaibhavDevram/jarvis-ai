@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="boot-overlay" class="boot-overlay">
+    <div class="boot-ring"></div>
+    <div class="boot-text">J.A.R.V.I.S.</div>
+  </div>
+
+  <div id="anchor" class="anchor pos-br idle" data-interactive="true">
+    <div id="orb-shell" class="orb-shell">
+      <canvas id="orb-canvas"></canvas>
+      <div class="state-pill" id="state-pill">IDLE</div>
+    </div>
+
+    <div id="hud-panel" class="hud-panel">
+      <div class="hud-header">
+        <div class="hud-title">J.A.R.V.I.S.</div>
+        <div class="hud-actions">
+          <button id="settings-btn" class="icon-btn" title="Settings">⚙</button>
+          <button id="collapse-btn" class="icon-btn" title="Collapse">—</button>
+        </div>
+      </div>
+
+      <div id="feed" class="feed"></div>
+
+      <div class="input-row" style="display:none;">
+        <input id="cmd-input" type="text" placeholder="Type a command…" autocomplete="off" />
+        <button id="send-btn" class="send-btn">SEND</button>
+      </div>
+
+      <div id="settings-drawer" class="settings-drawer hidden">
+        <label>
+          Opacity
+          <input id="opacity-range" type="range" min="0.25" max="1" step="0.05" value="0.92" />
+        </label>
+        <label>
+          Position
+          <select id="pos-select">
+            <option value="pos-br">Bottom Right</option>
+            <option value="pos-bl">Bottom Left</option>
+            <option value="pos-tr">Top Right</option>
+            <option value="pos-tl">Top Left</option>
+          </select>
+        </label>
+        <label>
+          Session Token
+          <input id="token-input" type="password" placeholder="Paste backend token" />
+        </label>
+        <div class="toggles">
+          <label><input id="voice-toggle" type="checkbox" checked /> Voice</label>
+          <label><input id="mic-toggle" type="checkbox" /> Mic</label>
+          <label><input id="autostart-toggle" type="checkbox" /> Autostart</label>
+        </div>
+        <button id="connect-btn" class="connect-btn">Reconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
